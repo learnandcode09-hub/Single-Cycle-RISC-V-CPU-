@@ -1,0 +1,16 @@
+module INSTRUCTION_MEMORY #(
+									 parameter int NO_INSTRUCTION = 256,
+									 parameter string INIT_FILE = "address"
+									 )
+									 (
+									 input logic [31:0] ADDRESS,
+									 output logic [31:0] INSTRUCTION
+									 );
+
+logic [31:0] memory [NO_INSTRUCTION-1];
+
+initial $readmemh(INIT_FILE,memory);
+
+always_comb INSTRUCTION = memory[ADDRESS];
+
+endmodule
